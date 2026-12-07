@@ -55,6 +55,7 @@
   .startbtn .mn{font-size:21px;letter-spacing:6px}
   .startbtn .mp{font-size:12.5px;font-weight:normal;letter-spacing:1px;opacity:.92}
   #titleCert{margin-top:16px;display:none}
+  .ver{position:absolute;left:0;right:0;bottom:calc(var(--safe-b) + 6px);text-align:center;font-size:11px;color:#c4ab92;letter-spacing:1px;pointer-events:none}
 
   /* 遊戲 */
   #sGame{background:var(--table)}
@@ -123,6 +124,7 @@
     <button class="btn startbtn" id="goStart"><span class="mn">開始</span><span class="mp" id="progText"></span></button>
     <button class="btn gold small" id="titleCert">便當大師證書</button>
   </div>
+  <div class="ver">版本 2026/12/07 14:31</div>
 </section>
 
 <!-- 遊戲 -->
@@ -225,7 +227,7 @@ let rounds=DEMO?1:(lsGet('bento-rounds',0)|0);
 let hasCert=DEMO?true:(!!lsGet('bento-cert',false)||cleared>=TOTAL);
 function hintsLeft(){ return Math.max(0,Math.floor(cleared/5)-hintsUsed); }
 
-const TIERS=[{name:'簡單',color:'#6faa48'},{name:'普通',color:'#f0a04b'},{name:'困難',color:'#e8735f'},{name:'超難',color:'#9b6bc4'}];
+const TIERS=[{name:'家常便當',color:'#6faa48'},{name:'招牌便當',color:'#f0a04b'},{name:'豪華便當',color:'#e8735f'},{name:'超豪華便當',color:'#9b6bc4'}];
 
 /* ---------- 笑臉愛心 ---------- */
 function heartSVG(x,y,s){
