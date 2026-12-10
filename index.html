@@ -130,7 +130,7 @@
     <button class="btn startbtn" id="goStart"><span class="mn">開始</span><span class="mp" id="progText"></span></button>
     <button class="btn gold small" id="titleCert">便當大師證書</button>
   </div>
-  <div class="ver">v2026.12.08 22:00</div>
+  <div class="ver">v2026.12.10 08:31</div>
 </section>
 
 <!-- 遊戲 -->
@@ -409,6 +409,7 @@ let AC=null, MG=null, SG=null;
 function ac(){
   try{
     if(!AC){
+      try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(_){}
       AC=new (window.AudioContext||window.webkitAudioContext)();
       MG=AC.createGain(); MG.gain.value=0; MG.connect(AC.destination);
       SG=AC.createGain(); SG.gain.value=1; SG.connect(AC.destination);
